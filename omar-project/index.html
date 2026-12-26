@@ -115,4 +115,16 @@
 </template>
 
 <script src="script.js"></script>
+<audio id="bg" src="music.mp3" loop preload="auto"></audio>
+<button id="mb" style="position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;z-index:20;background:#a8101a;color:#fff;border:2px solid #c99a2e;border-radius:30px;padding:6px 16px">♪ تشغيل النغمة</button>
+<script>
+var off=false; bg.volume=0.25;
+function show(){mb.textContent=bg.paused?'♪ تشغيل النغمة':'❚❚ إيقاف النغمة'}
+bg.onplay=bg.onpause=show;
+mb.onclick=function(){if(bg.paused){off=false;bg.play()}else{off=true;bg.pause()}};
+function start(e){if(e.target!==mb&&!off&&bg.paused&&!e.target.closest('video'))bg.play().catch(function(){})}
+document.addEventListener('click',start,{once:true});
+bg.play().catch(function(){});
+document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'){off=true;bg.pause()}},true);
+</script>
 </body></html>
